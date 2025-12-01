@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Servicios - Tattoo Studio</title>
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <h2>Servicios</h2>
+        
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-error">
+            <strong>Error:</strong> <span th:text="${error}"></span>
+        </div>
+        
+        <a th:href="@{/servicios/new}" class="btn">Nuevo Servicio</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Duración</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="servicio : ${servicios}">
+                    <td th:text="${servicio.id}">1</td>
+                    <td th:text="${servicio.nombre}">Tattoo</td>
+                    <td th:text="${servicio.descripcion}">Full sleeve</td>
+                    <td th:text="${servicio.duracion}">4h</td>
+                    <td th:text="'$' + ${servicio.precio}">$200</td>
+                    <td class="action-buttons">
+                        <a th:href="@{/servicios/edit/{id}(id=${servicio.id})}" class="btn btn-edit">Editar</a>
+                        <a th:href="@{/servicios/delete/{id}(id=${servicio.id})}" class="btn btn-delete"
+                            onclick="return confirm('¿Estás seguro de eliminar este servicio?')">Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Profesional Form - Tattoo Studio</title>
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <h2 th:text="${profesional.id} ? 'Editar Profesional' : 'Nuevo Profesional'">Profesional Form</h2>
+        
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-error">
+            <strong>Error:</strong> <span th:text="${error}"></span>
+        </div>
+        
+        <form th:action="@{/profesionales}" th:object="${profesional}" method="post">
+            <input type="hidden" th:field="*{id}" />
+            
+            <!-- Opción para crear nuevo usuario o seleccionar existente -->
+            <div th:if="${profesional.id == null}" class="option-panel">
+                <label style="display: block; margin-bottom: 10px;">
+                    <input type="checkbox" id="crearNuevoUsuarioCheck" name="crearNuevoUsuario" value="true" onchange="toggleUsuarioForm()" />
+                    <strong>Crear nuevo usuario para este profesional</strong>
+                </label>
+                
+                <!-- Formulario para nuevo usuario (oculto por defecto) -->
+                <div id="nuevoUsuarioForm" class="nested-form" style="display: none;">
+                    <h4>Datos del Nuevo Usuario</h4>
+                    
+                    <div class="form-group">
+                        <label>Nombre:</label>
+                        <input type="text" name="nuevoNombre" id="nuevoNombre" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" name="nuevoEmail" id="nuevoEmail" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contraseña:</label>
+                        <input type="password" name="nuevoPassword" id="nuevoPassword" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Teléfono:</label>
+                        <input type="text" name="nuevoTelefono" id="nuevoTelefono" />
+                    </div>
+                    
+                    <small style="color: #6c757d;">El usuario será creado con rol ROLE_USER</small>
+                </div>
+                
+                <!-- Selector de usuario existente -->
+                <div id="usuarioExistenteForm" class="nested-form">
+                    <div class="form-group">
+                        <label>O seleccionar usuario existente:</label>
+                        <select th:field="*{usuario}" id="usuarioSelect">
+                            <option value="">-- Seleccionar Usuario --</option>
+                            <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nombre + ' (' + u.email + ')'}"></option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Si está editando, solo mostrar el usuario actual -->
+            <div th:if="${profesional.id != null}" class="form-group">
+                <label>Usuario:</label>
+                <select th:field="*{usuario}">
+                    <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nombre + ' (' + u.email + ')'}"></option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Especialidad:</label>
+                <input type="text" th:field="*{especialidad}" required />
+            </div>
+            
+            <div class="form-group">
+                <label>Horario Disponible:</label>
+                <input type="datetime-local" th:field="*{horarioDisponible}" />
+            </div>
+            
+            <button type="submit" class="btn">Guardar</button>
+            <a th:href="@{/profesionales}" class="btn btn-secondary">Cancelar</a>
+        </form>
+        
+        <script>
+            function toggleUsuarioForm() {
+                const checkbox = document.getElementById('crearNuevoUsuarioCheck');
+                const nuevoForm = document.getElementById('nuevoUsuarioForm');
+                const existenteForm = document.getElementById('usuarioExistenteForm');
+                const usuarioSelect = document.getElementById('usuarioSelect');
+                
+                if (checkbox.checked) {
+                    nuevoForm.style.display = 'block';
+                    existenteForm.style.display = 'none';
+                    usuarioSelect.value = '';
+                    
+                    // Hacer campos requeridos
+                    document.getElementById('nuevoNombre').required = true;
+                    document.getElementById('nuevoEmail').required = true;
+                    document.getElementById('nuevoPassword').required = true;
+                } else {
+                    nuevoForm.style.display = 'none';
+                    existenteForm.style.display = 'block';
+                    
+                    // Quitar requeridos
+                    document.getElementById('nuevoNombre').required = false;
+                    document.getElementById('nuevoEmail').required = false;
+                    document.getElementById('nuevoPassword').required = false;
+                }
+            }
+        </script>
+    </div>
+
+</body>
+
+</html>

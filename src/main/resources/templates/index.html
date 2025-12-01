@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Home - Tattoo Studio</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div style="text-align: center; padding: 50px;">
+        <h2 style="font-size: 3em; color: var(--primary-color);">Welcome to Ink Master Studio</h2>
+        <p style="font-size: 1.2em;">Manage your appointments, professionals, and services efficiently.</p>
+        <br>
+        <a th:href="@{/citas/new}" class="btn">Book an Appointment</a>
+    </div>
+</div>
+
+</body>
+</html>

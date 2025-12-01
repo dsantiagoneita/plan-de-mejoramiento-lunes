@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Register - Tattoo Studio</title>
+    <link rel="stylesheet" th:href="@{/assets/style.css}">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form th:action="@{/register}" th:object="${usuario}" method="post">
+        <h2 style="text-align: center; color: var(--primary-color);">Registro</h2>
+
+        <div class="form-group">
+            <label>Nombre:</label>
+            <input type="text" th:field="*{nombre}" required />
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" th:field="*{email}" required />
+        </div>
+
+        <div class="form-group">
+            <label>Contraseña:</label>
+            <input type="password" th:field="*{password}" required />
+        </div>
+
+        <div class="form-group">
+            <label>Teléfono:</label>
+            <input type="text" th:field="*{telefono}" />
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Registrarse</button>
+
+        <div style="text-align: center; margin-top: 15px;">
+            <a th:href="@{/login}" style="color: var(--primary-color);">¿Ya tienes cuenta? Inicia sesión</a>
+        </div>
+    </form>
+
+</body>
+
+</html>

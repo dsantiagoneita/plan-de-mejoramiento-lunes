@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Citas - Tattoo Studio</title>
+    <link rel="stylesheet" th:href="@{/assets/style.css}">
+</head>
+
+<body>
+
+    <header>
+        <h1><a th:href="@{/citas}" style="text-decoration: none; color: inherit;">CRUD David Neita</a></h1>
+        <nav>
+            <!-- All authenticated users have access to all CRUDs -->
+            <a th:href="@{/usuarios}" sec:authorize="isAuthenticated()">Usuarios</a>
+            <a th:href="@{/profesionales}" sec:authorize="isAuthenticated()">Profesionales</a>
+            <a th:href="@{/servicios}" sec:authorize="isAuthenticated()">Servicios</a>
+            <a th:href="@{/citas}" sec:authorize="isAuthenticated()">Citas</a>
+            
+            <!-- Profile link for all authenticated users -->
+            <a th:href="@{/perfil}" sec:authorize="isAuthenticated()">Mi Perfil</a>
+            
+            <!-- Logout -->
+            <form th:action="@{/logout}" method="post" style="display: inline; margin-left: 10px;">
+                <button type="submit" class="logout-btn">Cerrar Sesión</button>
+            </form>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div layout:fragment="content">
+            <!-- Content will be injected here -->
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2024 CRUD David Neita. Todos los derechos reservados.
+    </div>
+
+</body>
+
+</html>

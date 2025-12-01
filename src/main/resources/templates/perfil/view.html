@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Mi Perfil - Tattoo Studio</title>
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <h2>Mi Perfil</h2>
+        
+        <div class="profile-card">
+            <div class="info-group">
+                <span class="info-label">Nombre</span>
+                <span class="info-value" th:text="${usuario.nombre}"></span>
+            </div>
+
+            <div class="info-group">
+                <span class="info-label">Email</span>
+                <span class="info-value" th:text="${usuario.email}"></span>
+            </div>
+
+            <div class="info-group">
+                <span class="info-label">Teléfono</span>
+                <span class="info-value" th:text="${usuario.telefono != null ? usuario.telefono : 'No registrado'}"></span>
+            </div>
+
+            <div class="info-group">
+                <span class="info-label">Fecha de Registro</span>
+                <span class="info-value" th:text="${#temporals.format(usuario.fechaRegistro, 'dd/MM/yyyy HH:mm')}"></span>
+            </div>
+        </div>
+
+        <div style="margin-top: 25px;">
+            <a th:href="@{/citas}" class="btn btn-secondary">Volver a Citas</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

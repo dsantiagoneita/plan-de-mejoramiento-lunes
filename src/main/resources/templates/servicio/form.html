@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Servicio Form - Tattoo Studio</title>
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <h2 th:text="${servicio.id} ? 'Editar Servicio' : 'Nuevo Servicio'">Servicio Form</h2>
+        
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-error">
+            <strong>Error:</strong> <span th:text="${error}"></span>
+        </div>
+        
+        <form th:action="@{/servicios}" th:object="${servicio}" method="post">
+            <input type="hidden" th:field="*{id}" />
+            <div class="form-group">
+                <label>Nombre: <span style="color: red;">*</span></label>
+                <input type="text" th:field="*{nombre}" required minlength="2" maxlength="100" />
+            </div>
+            <div class="form-group">
+                <label>Descripcion:</label>
+                <textarea th:field="*{descripcion}" rows="3" maxlength="500"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Duracion:</label>
+                <input type="text" th:field="*{duracion}" placeholder="Ej: 2 horas" />
+            </div>
+            <div class="form-group">
+                <label>Precio: <span style="color: red;">*</span></label>
+                <input type="number" step="0.01" min="0.01" th:field="*{precio}" required />
+            </div>
+            <button type="submit" class="btn">Guardar</button>
+            <a th:href="@{/servicios}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+
+</body>
+
+</html>

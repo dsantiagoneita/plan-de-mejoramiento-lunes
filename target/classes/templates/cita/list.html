@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Citas - Tattoo Studio</title>
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <h2>Citas</h2>
+        
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-error">
+            <strong>Error:</strong> <span th:text="${error}"></span>
+        </div>
+        
+        <a th:href="@{/citas/new}" class="btn">Nueva Cita</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha/Hora</th>
+                    <th>Cliente</th>
+                    <th>Profesional</th>
+                    <th>Servicio</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="cita : ${citas}">
+                    <td th:text="${cita.id}"></td>
+                    <td th:text="${cita.fechaHora != null ? #temporals.format(cita.fechaHora, 'dd/MM/yyyy HH:mm') : 'N/A'}"></td>
+                    <td th:text="${cita.usuario != null ? cita.usuario.nombre : 'N/A'}"></td>
+                    <td th:text="${cita.profesional != null and cita.profesional.usuario != null ? cita.profesional.usuario.nombre : 'N/A'}"></td>
+                    <td th:text="${cita.servicio != null ? cita.servicio.nombre : 'N/A'}"></td>
+                    <td th:text="${cita.estado}"></td>
+                    <td class="action-buttons">
+                        <a th:href="@{/citas/edit/{id}(id=${cita.id})}" class="btn btn-edit">Editar</a>
+                        <a th:href="@{/citas/delete/{id}(id=${cita.id})}" class="btn btn-delete" onclick="return confirm('¿Estás seguro de eliminar esta cita?')">Eliminar</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(citas)}">
+                    <td colspan="7" class="empty-state">No hay citas registradas</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>

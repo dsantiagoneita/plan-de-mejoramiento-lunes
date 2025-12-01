@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Profesionales - Tattoo Studio</title>
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <h2>Profesionales</h2>
+        
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-error">
+            <strong>Error:</strong> <span th:text="${error}"></span>
+        </div>
+        
+        <a th:href="@{/profesionales/new}" class="btn">Nuevo Profesional</a>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Especialidad</th>
+                    <th>Horario</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="profesional : ${profesionales}">
+                    <td th:text="${profesional.id}">1</td>
+                    <td th:text="${profesional.usuario != null ? profesional.usuario.nombre : 'Sin usuario'}">John Doe</td>
+                    <td th:text="${profesional.usuario != null ? profesional.usuario.email : 'N/A'}">email@example.com</td>
+                    <td th:text="${profesional.especialidad}">Realism</td>
+                    <td th:text="${profesional.horarioDisponible != null ? #temporals.format(profesional.horarioDisponible, 'dd/MM/yyyy HH:mm') : 'No especificado'}">9-5</td>
+                    <td class="action-buttons">
+                        <a th:href="@{/profesionales/edit/{id}(id=${profesional.id})}" class="btn btn-edit">Editar</a>
+                        <a th:href="@{/profesionales/delete/{id}(id=${profesional.id})}" class="btn btn-delete"
+                            onclick="return confirm('¿Estás seguro de eliminar este profesional?')">Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>

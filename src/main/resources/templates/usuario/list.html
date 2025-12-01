@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Usuarios - Tattoo Studio</title>
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <h2>Usuarios</h2>
+        
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-error">
+            <strong>Error:</strong> <span th:text="${error}"></span>
+        </div>
+        
+        <a th:href="@{/usuarios/new}" class="btn">Nuevo Usuario</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="usuario : ${usuarios}">
+                    <td th:text="${usuario.id}">1</td>
+                    <td th:text="${usuario.nombre}">John Doe</td>
+                    <td th:text="${usuario.email}">john@example.com</td>
+                    <td th:text="${usuario.telefono}">123456789</td>
+                    <td class="action-buttons">
+                        <a th:href="@{/usuarios/edit/{id}(id=${usuario.id})}" class="btn btn-edit">Editar</a>
+                        <a th:href="@{/usuarios/delete/{id}(id=${usuario.id})}" class="btn btn-delete"
+                            onclick="return confirm('¿Estás seguro de eliminar este usuario?')">Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>

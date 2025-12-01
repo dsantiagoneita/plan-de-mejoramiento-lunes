@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Cita Form - Tattoo Studio</title>
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <h2 th:text="${cita.id} ? 'Editar Cita' : 'Nueva Cita'">Cita Form</h2>
+        
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-error">
+            <strong>Error:</strong> <span th:text="${error}"></span>
+        </div>
+        
+        <form th:action="@{/citas}" th:object="${cita}" method="post">
+            <input type="hidden" th:field="*{id}" />
+            <div class="form-group">
+                <label>Fecha y Hora: <span style="color: red;">*</span></label>
+                <input type="datetime-local" th:field="*{fechaHora}" required />
+            </div>
+            <div class="form-group">
+                <label>Cliente: <span style="color: red;">*</span></label>
+                <select th:field="*{usuario}" required>
+                    <option value="">-- Seleccionar Cliente --</option>
+                    <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nombre}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Profesional: <span style="color: red;">*</span></label>
+                <select th:field="*{profesional}" required>
+                    <option value="">-- Seleccionar Profesional --</option>
+                    <option th:each="p : ${profesionales}" th:value="${p.id}"
+                        th:text="${p.usuario != null ? p.usuario.nombre + ' - ' + p.especialidad : p.especialidad}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Servicio: <span style="color: red;">*</span></label>
+                <select th:field="*{servicio}" required>
+                    <option value="">-- Seleccionar Servicio --</option>
+                    <option th:each="s : ${servicios}" th:value="${s.id}"
+                        th:text="${s.nombre} + ' ($' + ${s.precio} + ')'"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Estado:</label>
+                <select th:field="*{estado}">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Confirmada">Confirmada</option>
+                    <option value="Cancelada">Cancelada</option>
+                    <option value="Completada">Completada</option>
+                </select>
+            </div>
+            <button type="submit" class="btn">Guardar</button>
+            <a th:href="@{/citas}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+
+</body>
+
+</html>
